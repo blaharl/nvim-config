@@ -51,6 +51,8 @@ require('ibl').setup {}
 
 require('lualine').setup {}
 
+require 'plugins.pi'
+
 -- event = 'VeryLazy'
 require('noice').setup {
   lsp = {
