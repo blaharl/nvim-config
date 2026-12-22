@@ -112,7 +112,6 @@ local servers = {
   bashls = {},
   clangd = {},
   jsonls = {},
-  nil_ls = {},
   ruff = {
     vim.api.nvim_create_autocmd('LspAttach', {
       group = vim.api.nvim_create_augroup('lsp_attach_disable_ruff_hover', { clear = true }),
@@ -172,6 +171,24 @@ vim.pack.add {
   gh 'mason-org/mason-lspconfig.nvim',
   gh 'WhoIsSethDaniel/mason-tool-installer.nvim',
 }
+
+-- Resolve Nix servers from PATH before Mason adds its bin directory.
+for server, executable in pairs { nixd = 'nixd', nil_ls = 'nil' } do
+  local cmd = vim.fn.exepath(executable)
+  if cmd ~= '' then
+    vim.lsp.config(server, {
+      cmd = { cmd },
+      filetypes = { 'nix' },
+      root_dir = function(bufnr, on_dir)
+        local filename = vim.api.nvim_buf_get_name(bufnr)
+        if vim.endswith(filename, '.nix') then
+          on_dir(vim.fs.root(bufnr, { 'flake.nix', '.git' }))
+        end
+      end,
+    })
+    vim.lsp.enable(server)
+  end
+end
 
 -- Automatically install LSPs and related tools to stdpath for Neovim
 require('mason').setup {}
