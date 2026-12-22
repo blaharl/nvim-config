@@ -1,5 +1,5 @@
----Because most plugins are hosted on GitHub, you can use the helper
----function to have less repetition in the following sections.
+--- Because most plugins are hosted on GitHub, you can use the helper
+--- function to have less repetition in the following sections.
 ---@param repo string
 ---@return string
 local function gh(repo) return 'https://github.com/' .. repo end
@@ -135,7 +135,8 @@ vim.keymap.set('n', '<c-k>', '<cmd>:TmuxNavigateUp<cr>', { desc = 'Move Up' })
 vim.keymap.set('n', '<c-l>', '<cmd>:TmuxNavigateRight<cr>', { desc = 'Move Right' })
 vim.keymap.set('n', '<c-\\>', '<cmd>:TmuxNavigatePrevious<cr>', { desc = 'Go to Previous' })
 
--- Iterate over all Lua files in the plugins directory and load them
+-- Iterate over all Lua files in the plugins directory and load them.
+-- `vim.fs.dir()` iteration order is unspecified and must not be relied upon.
 local plugins_dir = vim.fs.joinpath(vim.fn.stdpath 'config', 'lua', 'plugins')
 for file_name, type in vim.fs.dir(plugins_dir, { follow = true }) do
   if (type == 'file' or type == 'link') and file_name:match '%.lua$' and file_name ~= 'init.lua' then

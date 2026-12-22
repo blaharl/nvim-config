@@ -78,7 +78,7 @@ vim.api.nvim_create_autocmd('PackChanged', {
 
 local gh = function(repo) return 'https://github.com/' .. repo end
 
----@type (string|vim.pack.Spec)[]
+---@type (string | vim.pack.Spec)[]
 local plugins = {
   -- You can specify plugins with a git URL. `vim.pack` then uses the default branch (usually `main` or `master`)
   -- You can also specify plugins with a version range for semver git tags
@@ -116,12 +116,20 @@ vim.schedule(function() require 'mappings' end)
 -- require 'kickstart.plugins.lint'
 -- require 'kickstart.plugins.autopairs'
 -- require 'kickstart.plugins.neo-tree'
--- require 'kickstart.plugins.gitsigns' -- adds gitsigns recommended keymaps
 
--- NOTE: You can add your own plugins, configuration, etc from `lua/custom/plugins/*.lua`
+-- NOTE: You can add your own plugins, configuration, etc. in `lua/custom/plugins/*.lua`
 --
---  Uncomment the following line and add your plugins to `lua/custom/plugins/*.lua` to get going.
+-- For independent modules, uncomment the convenience loader:
 -- require 'custom.plugins'
+--
+-- `custom.plugins` automatically loads files from that directory, but their
+-- order is unspecified. If plugins depend on each other, keep them in the same
+-- file and put their `vim.pack.add()` and `setup()` calls in the required order.
+--
+-- If separate modules need a specific order, require them explicitly instead:
+-- require 'custom.plugins.colorscheme'
+-- require 'custom.plugins.ui'
+-- require 'custom.plugins.git'
 --
 -- For additional information with loading, sourcing and examples see `:help vim.pack`
 -- and `:help vim.pack-examples`
